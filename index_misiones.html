@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MISIONES</title>
+
+    <style>
+
+        /* =========================
+           VARIABLES DE COLORES
+           ========================= */
+
+        :root {
+            --fondo: #f1f3f5;
+            --contenedor: #ffffff;
+            --texto: #222222;
+            --texto-secundario: #666666;
+            --borde: #cccccc;
+            --zona-hover: #f8f9fa;
+            --boton: #222222;
+            --boton-hover: #444444;
+            --resultado: #f5f5f5;
+        }
+
+        /* Colores del modo oscuro */
+
+        body.modo-oscuro {
+            --fondo: #121212;
+            --contenedor: #1e1e1e;
+            --texto: #eeeeee;
+            --texto-secundario: #aaaaaa;
+            --borde: #444444;
+            --zona-hover: #2a2a2a;
+            --boton: #eeeeee;
+            --boton-hover: #ffffff;
+            --resultado: #292929;
+        }
+
+
+        /* =========================
+           ESTILO GENERAL
+           ========================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background: var(--fondo);
+            color: var(--texto);
+
+            margin: 0;
+            padding: 40px;
+
+            min-height: 100vh;
+
+            transition:
+                background-color 0.3s,
+                color 0.3s;
+        }
+
+
+        /* =========================
+           CONTENEDOR PRINCIPAL
+           ========================= */
+
+        .contenedor {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            background: var(--contenedor);
+
+            padding: 35px;
+
+            border-radius: 16px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+            transition:
+                background-color 0.3s,
+                box-shadow 0.3s;
+        }
+
+
+        /* =========================
+           BOTÓN MODO OSCURO
+           ========================= */
+
+        .barra-superior {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            margin-bottom: 10px;
+        }
+
+        #modo {
+
+            border: 1px solid var(--borde);
+
+            background: transparent;
+
+            color: var(--texto);
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        #modo:hover {
+
+            background: var(--zona-hover);
+
+            transform: scale(1.03);
+        }
+
+
+        /* =========================
+           TITULO
+           ========================= */
+
+        h1 {
+
+            text-align: center;
+
+            margin-top: 5px;
+            margin-bottom: 10px;
+
+            font-size: 30px;
+        }
+
+        .descripcion {
+
+            text-align: center;
+
+            color: var(--texto-secundario);
+
+            margin-bottom: 30px;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           ZONA DE ARRASTRAR ARCHIVO
+           ========================= */
+
+        #zona {
+
+            border: 2px dashed var(--borde);
+
+            border-radius: 14px;
+
+            padding: 55px 20px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            background: transparent;
+        }
+
+        #zona:hover {
+
+            background: var(--zona-hover);
+
+            border-color: var(--texto);
+
+            transform: translateY(-2px);
+        }
+
+        #zona.arrastrando {
+
+            background: var(--zona-hover);
+
+            border-color: var(--texto);
+
+            transform: scale(1.02);
+        }
+
+
+        /* =========================
+           ICONO
+           ========================= */
+
+        .icono {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           INPUT ARCHIVO
+           ========================= */
+
+        #archivo {
+
+            display: none;
+        }
+
+
+        /* =========================
+           BOTONES
+           ========================= */
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 20px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: var(--boton);
+
+            color: var(--contenedor);
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+
+            background: var(--boton-hover);
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================
+           RESULTADO
+           ========================= */
+
+        #resultado {
+
+            display: none;
+
+            margin-top: 30px;
+
+            padding: 22px;
+
+            background: var(--resultado);
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+
+        /* =========================
+           MENSAJE DE ÉXITO
+           ========================= */
+
+        .exito {
+
+            color: #198754;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           DATOS
+           ========================= */
+
+        .dato {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .dato:last-child {
+
+            border-bottom: none;
+        }
+
+        .valor {
+
+            font-weight: bold;
+
+            text-align: right;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================
+           BOTÓN DESCARGAR
+           ========================= */
+
+        #descargar {
+
+            background: #198754;
+
+            color: white;
+        }
+
+        #descargar:hover {
+
+            background: #146c43;
+        }
+
+
+        /* =========================
+           MENSAJE DE ERROR
+           ========================= */
+
+        #error {
+
+            display: none;
+
+            color: #842029;
+
+            background: #f8d7da;
+
+            padding: 12px;
+
+            border-radius: 7px;
+
+            margin-top: 20px;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+           ========================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .contenedor {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            #zona {
+                padding: 40px 15px;
+            }
+
+            .dato {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .valor {
+                text-align: left;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- BOTÓN PARA CAMBIAR EL TEMA -->
+
+        <div class="barra-superior">
+
+            <button id="modo" style="width:auto; margin-top:0;">
+                🌙 Modo oscuro
+            </button>
+
+        </div>
+
+
+        <!-- TITULO -->
+
+        <h1>
+            📄 MISIONES
+        </h1>
+
+        <div class="descripcion">
+
+            Arrastrá tu archivo TXT para procesarlo
+
+        </div>
+
+
+        <!-- ZONA DE ARCHIVO -->
+
+        <div id="zona">
+
+            <div class="icono">
+                📂
+            </div>
+
+            <strong>
+                Arrastrá el archivo TXT aquí
+            </strong>
+
+            <br><br>
+
+            o hacé clic para seleccionarlo
+
+        </div>
+
+
+        <!-- INPUT -->
+
+        <input
+            type="file"
+            id="archivo"
+            accept=".txt,.TXT"
+        >
+
+
+        <!-- ERROR -->
+
+        <div id="error"></div>
+
+
+        <!-- RESULTADO -->
+
+        <div id="resultado">
+
+            <div class="exito">
+
+                ✓ Archivo procesado correctamente
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    Archivo:
+                </span>
+
+                <span
+                    class="valor"
+                    id="nombreArchivo">
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    Registros procesados:
+                </span>
+
+                <span
+                    class="valor"
+                    id="cantidadRegistros">
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    Registros corregidos:
+                </span>
+
+                <span
+                    class="valor"
+                    id="cantidadCorregidos">
+                </span>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    Monto total:
+                </span>
+
+                <span
+                    class="valor"
+                    id="montoTotal">
+                </span>
+
+            </div>
+
+
+            <!-- DESCARGAR -->
+
+            <button id="descargar">
+
+                ⬇ Descargar TXT procesado
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =========================
+           ELEMENTOS
+           ========================= */
+
+        const zona =
+            document.getElementById("zona");
+
+        const archivoInput =
+            document.getElementById("archivo");
+
+        const resultado =
+            document.getElementById("resultado");
+
+        const error =
+            document.getElementById("error");
+
+        const descargar =
+            document.getElementById("descargar");
+
+        const botonModo =
+            document.getElementById("modo");
+
+
+        /* =========================
+           VARIABLES
+           ========================= */
+
+        let archivoProcesado = null;
+
+        let nombreArchivoSalida = "";
+
+
+        /* =========================
+           CAMBIAR MODO
+           ========================= */
+
+        botonModo.addEventListener("click", function () {
+
+            document.body.classList.toggle("modo-oscuro");
+
+
+            /* Cambiar texto del botón */
+
+            if (document.body.classList.contains("modo-oscuro")) {
+
+                botonModo.textContent =
+                    "☀️ Modo claro";
+
+            } else {
+
+                botonModo.textContent =
+                    "🌙 Modo oscuro";
+
+            }
+
+        });
+
+
+        /* =========================
+           ABRIR SELECTOR DE ARCHIVO
+           ========================= */
+
+        zona.addEventListener("click", function () {
+
+            archivoInput.click();
+
+        });
+
+
+        /* =========================
+           SELECCIONAR ARCHIVO
+           ========================= */
+
+        archivoInput.addEventListener(
+            "change",
+            function () {
+
+                if (archivoInput.files.length > 0) {
+
+                    procesarArchivo(
+                        archivoInput.files[0]
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           ARRASTRAR ARCHIVO
+           ========================= */
+
+        zona.addEventListener(
+            "dragover",
+            function (e) {
+
+                e.preventDefault();
+
+                zona.classList.add("arrastrando");
+
+            }
+        );
+
+
+        /* =========================
+           SALIR DE LA ZONA
+           ========================= */
+
+        zona.addEventListener(
+            "dragleave",
+            function () {
+
+                zona.classList.remove(
+                    "arrastrando"
+                );
+
+            }
+        );
+
+
+        /* =========================
+           SOLTAR ARCHIVO
+           ========================= */
+
+        zona.addEventListener(
+            "drop",
+            function (e) {
+
+                e.preventDefault();
+
+                zona.classList.remove(
+                    "arrastrando"
+                );
+
+
+                const archivo =
+                    e.dataTransfer.files[0];
+
+
+                if (archivo) {
+
+                    procesarArchivo(archivo);
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           PROCESAR ARCHIVO
+           ========================= */
+
+        function procesarArchivo(archivo) {
+
+            resultado.style.display = "none";
+
+            error.style.display = "none";
+
+
+            /* Verificar extensión */
+
+            if (
+                !archivo.name
+                    .toLowerCase()
+                    .endsWith(".txt")
+            ) {
+
+                mostrarError(
+                    "El archivo debe tener extensión .TXT"
+                );
+
+                return;
+
+            }
+
+
+            /* Crear lector */
+
+            const lector =
+                new FileReader();
+
+
+            /* Cuando termina de leer */
+
+            lector.onload = function (event) {
+
+                try {
+
+                    const contenido =
+                        event.target.result;
+
+
+                    /* Separar líneas */
+
+                    const lineas =
+                        contenido.split(/\r?\n/);
+
+
+                    const lineasNuevas = [];
+
+
+                    let registrosProcesados = 0;
+
+                    let registrosCorregidos = 0;
+
+                    let montoTotal = 0;
+
+
+                    /* Recorrer todas las líneas */
+
+                    lineas.forEach(function (linea) {
+
+
+                        /* Ignorar líneas vacías */
+
+                        if (linea.trim() === "") {
+
+                            return;
+
+                        }
+
+
+                        /* Separar campos */
+
+                        const campos =
+                            linea.split(",");
+
+
+                        /* Verificar cantidad de campos */
+
+                        if (campos.length < 11) {
+
+                            lineasNuevas.push(linea);
+
+                            return;
+
+                        }
+
+
+                        /* =====================
+                           RÉGIMEN / JURISDICCIÓN
+                           ===================== */
+
+                        let regimen =
+                            campos[9].trim();
+
+                        let jurisdiccion =
+                            campos[10].trim();
+
+
+                        /* Corregir si están invertidos */
+
+                        if (
+                            regimen === "914" &&
+                            jurisdiccion === "014"
+                        ) {
+
+                            campos[9] = "014";
+
+                            campos[10] = "914";
+
+                            registrosCorregidos++;
+
+                        }
+
+
+                        /* =====================
+                           CAMPOS PARA AGREGAR
+                           ===================== */
+
+                        const agregar1 =
+                            campos[1];
+
+                        const agregar2 =
+                            campos[2];
+
+                        const agregar3 =
+                            campos[3];
+
+
+                        /* Primer campo nuevo */
+
+                        const nuevoCodigo =
+                            agregar1.slice(-1);
+
+
+                        campos.push(
+                            nuevoCodigo
+                        );
+
+
+                        /* Segundo campo nuevo */
+
+                        const nuevoIdentificador =
+                            agregar1.slice(-1) +
+                            agregar2 +
+                            agregar3;
+
+
+                        campos.push(
+                            nuevoIdentificador
+                        );
+
+
+                        /* =====================
+                           CALCULAR MONTO
+                           ===================== */
+
+                        const montoTexto =
+                            campos[8].trim();
+
+
+                        const monto =
+                            parseFloat(montoTexto);
+
+
+                        if (!isNaN(monto)) {
+
+                            montoTotal += monto;
+
+                        }
+
+
+                        /* =====================
+                           REARMAR LA LÍNEA
+                           ===================== */
+
+                        const nuevaLinea =
+                            campos.join(",");
+
+
+                        lineasNuevas.push(
+                            nuevaLinea
+                        );
+
+
+                        registrosProcesados++;
+
+                    });
+
+
+                    /* Crear archivo final */
+
+                    archivoProcesado =
+                        lineasNuevas.join("\n");
+
+
+                    /* Nombre del archivo */
+
+                    nombreArchivoSalida =
+                        archivo.name.replace(
+                            /\.txt$/i,
+                            "_procesado.TXT"
+                        );
+
+
+                    /* Mostrar información */
+
+                    document.getElementById(
+                        "nombreArchivo"
+                    ).textContent =
+                        nombreArchivoSalida;
+
+
+                    document.getElementById(
+                        "cantidadRegistros"
+                    ).textContent =
+                        registrosProcesados;
+
+
+                    document.getElementById(
+                        "cantidadCorregidos"
+                    ).textContent =
+                        registrosCorregidos;
+
+
+                    document.getElementById(
+                        "montoTotal"
+                    ).textContent =
+                        montoTotal.toLocaleString(
+                            "es-AR",
+                            {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            }
+                        );
+
+
+                    /* Mostrar resultado */
+
+                    resultado.style.display =
+                        "block";
+
+
+                } catch (e) {
+
+                    mostrarError(
+                        "Ocurrió un error al procesar el archivo: " +
+                        e.message
+                    );
+
+                }
+
+            };
+
+
+            /* Leer archivo */
+
+            lector.readAsText(archivo);
+
+        }
+
+
+        /* =========================
+           MOSTRAR ERROR
+           ========================= */
+
+        function mostrarError(mensaje) {
+
+            error.textContent =
+                mensaje;
+
+            error.style.display =
+                "block";
+
+        }
+
+
+        /* =========================
+           DESCARGAR ARCHIVO
+           ========================= */
+
+        descargar.addEventListener(
+            "click",
+            function () {
+
+                if (!archivoProcesado) {
+
+                    return;
+
+                }
+
+
+                /* Crear archivo */
+
+                const blob =
+                    new Blob(
+                        [archivoProcesado],
+                        {
+                            type: "text/plain"
+                        }
+                    );
+
+
+                /* Crear URL temporal */
+
+                const url =
+                    URL.createObjectURL(blob);
+
+
+                /* Crear enlace */
+
+                const enlace =
+                    document.createElement("a");
+
+
+                enlace.href = url;
+
+                enlace.download =
+                    nombreArchivoSalida;
+
+
+                /* Descargar */
+
+                enlace.click();
+
+
+                /* Liberar memoria */
+
+                URL.revokeObjectURL(url);
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
